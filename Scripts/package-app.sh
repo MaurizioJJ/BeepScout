@@ -9,6 +9,8 @@ MACOS_PATH="$CONTENTS_PATH/MacOS"
 RESOURCES_PATH="$CONTENTS_PATH/Resources"
 
 cd "$PROJECT_DIR"
+check=$(mktemp -d)/updater-check
+swiftc -parse-as-library Sources/BeepScout/Updater.swift Scripts/UpdaterCheck.swift -o "$check" && "$check"
 # Universal binary: Apple silicon and Intel.
 swift build --configuration release --product beep-scout --arch arm64 --arch x86_64
 mkdir -p "$OUTPUT_DIR"
@@ -18,6 +20,8 @@ cp "$BIN_DIR/beep-scout" "$MACOS_PATH/BeepScout"
 # Strip debug info: it holds the build machine's source paths.
 strip -S -x "$MACOS_PATH/BeepScout"
 cp Packaging/Info.plist "$CONTENTS_PATH/Info.plist"
+# The download build (BEEPSCOUT_DMG=1) updates itself from the GitHub releases.
+[ "${BEEPSCOUT_DMG:-0}" != 1 ] || /usr/libexec/PlistBuddy -c "Add :UpdateRepo string MaurizioJJ/BeepScout" "$CONTENTS_PATH/Info.plist"
 make_icns() { # $1 master PNG, $2 output .icns
   set_dir=$(mktemp -d)/AppIcon.iconset; mkdir -p "$set_dir"
   for s in 16 32 128 256 512; do

@@ -56,10 +56,13 @@ final class BeepScoutApp: NSObject, NSApplicationDelegate, ObservableObject {
       withTitle: "BeepScout Help", action: #selector(openHelp), keyEquivalent: "")
     helpItem.target = self
     menu.addItem(.separator())
+    Updater.shared.addMenuItems(to: menu)
+    if Updater.shared.isEnabled { menu.addItem(.separator()) }
     let quitItem = menu.addItem(
       withTitle: "Quit BeepScout", action: #selector(quit), keyEquivalent: "q")
     quitItem.target = self
     statusItem.menu = menu
+    Updater.shared.start()
 
     let soundMonitor = SystemOutputSoundMonitor(
       onSoundStarted: { [weak self] in

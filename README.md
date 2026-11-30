@@ -120,6 +120,17 @@ swift run beep-scout-checks --audio-integration-check
 This plays a quiet test chime for up to one second and checks that its process
 produces a named event on an output device. An available output device is required.
 
+## Updates
+
+The app checks the GitHub releases once a day. When a new version is available, the menu shows **Install Update**. Click the menu-bar icon for these controls:
+
+- **Check for Updates** checks now and asks before it installs.
+- **Update Automatically** installs new versions without asking. The app then restarts. It is off by default.
+
+An update downloads the release DMG, checks that it holds this app with a valid signature, replaces the app in its folder, and restarts it. Only the downloaded app checks for updates. An app built from source does not.
+
+Versions before 1.0.8 cannot update themselves. Install 1.0.8 by hand once.
+
 ## Permissions after an update
 
 BeepScout is not signed with an Apple Developer ID. macOS links each
